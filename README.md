@@ -49,3 +49,41 @@ Original dataset: `data/raw/rpw_dataset_2011_2025_q3.xlsx`
 - [Logical ERD Source](docs/design/erd.dot)
 
 The database design documents the transformation of the source dataset from UNF to 3NF, identifies the entities and relationships, and defines the logical structure of the proposed database.
+
+## Phase III – Database Environment Setup
+
+### Database Configuration
+- [PDB Creation](database/setup/01_create_pdb.sql)
+- [Admin User Creation](database/setup/02_create_user.sql)
+- [Tablespace Configuration](database/setup/03_tablespaces.sql)
+- [Archive Log Configuration](database/setup/04_archive_log.sql)
+- [Environment Verification](database/setup/05_verify.sql)
+
+### Evidence
+Screenshots documenting PDB creation, administrator configuration, tablespaces, ARCHIVELOG mode, and Oracle Enterprise Manager Express are available in the `screenshots/` directory.
+
+## Phase IV – Database Implementation, Data Loading and Validation
+
+### Database Implementation
+- [Staging Table](database/ddl/00_create_staging.sql)
+- [Table Creation](database/ddl/01_create_tables.sql)
+- [Constraints](database/ddl/02_constraints.sql)
+- [Indexes](database/ddl/03_indexes.sql)
+- [Database Views](database/ddl/04_views.sql)
+
+### Data Loading and Cleaning
+- [Staging Load Instructions](database/dml/05_staging_load.sql)
+- [Data Cleaning](database/dml/06_clean.sql)
+- [Normalized Data Loading](database/dml/07_load_tables.sql)
+- [Staging CSV Preparation Script](scripts/prepare_staging.py)
+
+### Testing and Validation
+- [Constraint Tests](database/tests/08_constraint_tests.sql)
+- [Delete Rule Tests](database/tests/09_cascade_tests.sql)
+- [Final Validation](database/tests/10_validation.sql)
+- [SQL Queries](queries/phase4_queries.sql)
+
+### Evidence
+Screenshots documenting implementation, testing, indexing, views, and final validation are available in the `screenshots/` directory.
+
+Final validation confirmed 253,960 observations, 507,920 price tiers, enabled and validated constraints, and zero orphan records.
