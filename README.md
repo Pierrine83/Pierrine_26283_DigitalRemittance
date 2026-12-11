@@ -30,3 +30,22 @@ diagrams.net (draw.io).
 
 ### Business Process Definition
 [View Business Process Definition](docs/business_process/business_process_definition.md)
+## Phase II – Data Understanding and Database Design
+
+### Selected Data Source
+World Bank – Remittance Prices Worldwide.
+
+Original dataset: `data/raw/rpw_dataset_2011_2025_q3.xlsx`
+
+### Dataset Documentation
+- [Dataset Card](data/dataset_card.md)
+- [Data Quality Report](reports/data_quality_report.json)
+
+### Database Design
+- [Normalization Documentation](docs/design/normalization.md)
+- [Data Dictionary](docs/design/data_dictionary.md)
+- [Logical ERD – PNG](docs/design/erd.png)
+- [Logical ERD – SVG](docs/design/erd.svg)
+- [Logical ERD Source](docs/design/erd.dot)
+
+The database design documents the transformation of the source dataset from UNF to 3NF, identifies the entities and relationships, and defines the logical structure of the proposed database.

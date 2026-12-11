@@ -1,0 +1,73 @@
+digraph DigitalRemittanceERD {
+    graph [
+        rankdir=LR,
+        splines=ortho,
+        nodesep=0.65,
+        ranksep=1.1,
+        pad=0.4,
+        bgcolor="white",
+        label="DIGITAL REMITTANCE SYSTEM - LOGICAL ERD",
+        labelloc=t,
+        fontsize=22,
+        fontname="Arial"
+    ];
+
+    node [
+        shape=record,
+        style="filled",
+        fillcolor="#EAF2F8",
+        color="#2874A6",
+        fontname="Arial",
+        fontsize=10,
+        margin="0.12,0.08"
+    ];
+
+    edge [
+    color="#34495E",
+    fontname="Arial",
+    fontsize=9,
+    arrowsize=0.8,
+    dir=both,
+    arrowtail=tee,
+    arrowhead=odotcrow
+];
+
+    COUNTRY [label="{COUNTRY|PK country_code\\l|country_name\\lregion\\lincome_group\\llending_category\\lg8_g20_status\\l}"];
+
+    PERIOD [label="{PERIOD|PK period_id\\l|period_label (UQ)\\l}"];
+
+    PROVIDER_TYPE [label="{PROVIDER_TYPE|PK provider_type_id\\l|provider_type_name (UQ)\\l}"];
+
+    PROVIDER [label="{PROVIDER|PK provider_id\\l|provider_name\\lFK provider_type_id\\l}"];
+
+    CORRIDOR [label="{CORRIDOR|PK corridor_id\\l|source_corridor_code\\lFK sending_country_code\\lFK receiving_country_code\\l}"];
+
+    SERVICE_OBSERVATION [label="{SERVICE_OBSERVATION|PK observation_id\\l|source_record_id\\lFK period_id\\lFK provider_id\\lFK corridor_id\\laccess_point\\lspeed_actual\\lsending_network_coverage\\lreceiving_network_coverage\\lpickup_location\\lpickup_method\\lobservation_date\\linterbank_exchange_rate\\ltransparent\\l}"];
+
+    PRICE_TIER [label="{PRICE_TIER|PK price_tier_id\\l|FK observation_id\\ltier_number\\ldenomination_amount\\llocal_currency_amount\\llocal_currency_code\\llocal_currency_fee\\lprovider_exchange_rate\\lexchange_rate_margin\\ltotal_cost_percentage\\l}"];
+
+    PAYMENT_INSTRUMENT [label="{PAYMENT_INSTRUMENT|PK payment_instrument_id\\l|instrument_name (UQ)\\l}"];
+
+    OBSERVATION_PAYMENT_INSTRUMENT [label="{OBSERVATION_PAYMENT_INSTRUMENT|PK, FK observation_id\\l|PK, FK payment_instrument_id\\l}"];
+
+    OBSERVATION_NOTE [label="{OBSERVATION_NOTE|PK note_id\\l|FK observation_id\\lnote_type\\lnote_text\\l}"];
+
+    PRODUCT [label="{PRODUCT|PK product_id\\l|product_name (UQ)\\l}"];
+
+    OBSERVATION_PRODUCT [label="{OBSERVATION_PRODUCT|PK, FK observation_id\\l|PK, FK product_id\\l}"];
+
+    COUNTRY -> CORRIDOR [xlabel="sending country"];
+    COUNTRY -> CORRIDOR [xlabel="receiving country"];
+
+    PERIOD -> SERVICE_OBSERVATION;
+    PROVIDER_TYPE -> PROVIDER;
+    PROVIDER -> SERVICE_OBSERVATION;
+    CORRIDOR -> SERVICE_OBSERVATION;
+
+    SERVICE_OBSERVATION -> PRICE_TIER;
+    SERVICE_OBSERVATION -> OBSERVATION_PAYMENT_INSTRUMENT;
+    PAYMENT_INSTRUMENT -> OBSERVATION_PAYMENT_INSTRUMENT;
+    SERVICE_OBSERVATION -> OBSERVATION_NOTE;
+    SERVICE_OBSERVATION -> OBSERVATION_PRODUCT;
+    PRODUCT -> OBSERVATION_PRODUCT;
+}
