@@ -15,7 +15,7 @@ The procedures manage the RPW provider directory and observation notes:
 - `prc_add_provider`: registers a provider under an existing provider type.
 - `prc_update_observation_access`: updates an observation's access point and returns its previous value.
 - `prc_add_observation_note`: records a NOTE1 or NOTE2 against an existing observation.
-- `pkg_provider_analytics.prc_bulk_provider_cost_report`: processes many observations and stores provider-level pricing summaries using bulk processing.
+- `pkg_provider_analytics.prc_bulk_provider_cost_report`: processes provider pricing observations in batches and displays provider-level average costs using bulk processing.
 
 The functions:
 - `fn_validate_corridor`: checks whether a corridor exists and is valid.

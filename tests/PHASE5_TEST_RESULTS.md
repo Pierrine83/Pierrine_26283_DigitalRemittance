@@ -98,3 +98,16 @@ All implemented Phase V procedures, functions, package components, analytical qu
 Transaction rollback was verified by confirming that both test records were absent after rollback.
 
 All eight PL/SQL objects were confirmed VALID, with no compilation errors.
+
+## Failed Transaction and Rollback Verification
+
+Script: `tests/03_phase5_transaction_rollback.sql`
+
+| Test | Expected result | Actual result |
+|---|---|---|
+| Initial provider insertion | Succeed | PASS |
+| Invalid provider insertion | Raise application error -20001 | PASS |
+| Rollback to savepoint | Remove the initial insertion | PASS |
+| Verify test provider count | 0 remaining records | PASS |
+
+**Conclusion:** The failed operation was handled correctly, and the caller successfully rolled back the earlier change. No test provider remained in the database.
