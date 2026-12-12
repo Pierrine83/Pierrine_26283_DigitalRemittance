@@ -1,73 +1,108 @@
 digraph DigitalRemittanceERD {
     graph [
-        rankdir=LR,
-        splines=ortho,
-        nodesep=0.65,
-        ranksep=1.1,
-        pad=0.4,
-        bgcolor="white",
-        label="DIGITAL REMITTANCE SYSTEM - LOGICAL ERD",
+        label="DIGITAL REMITTANCE SYSTEM\nFINAL PHYSICAL DATABASE ERD — INSY 8311 | GROUP D",
         labelloc=t,
-        fontsize=22,
-        fontname="Arial"
+        fontsize=20,
+        fontname="Arial",
+        rankdir=LR,
+        splines=polyline,
+        nodesep=0.45,
+        ranksep=1.0,
+        pad=0.4,
+        bgcolor="white"
     ];
 
     node [
-        shape=record,
-        style="filled",
-        fillcolor="#EAF2F8",
-        color="#2874A6",
-        fontname="Arial",
-        fontsize=10,
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F5F8FC",
+        color="#34495E",
+        penwidth=1.2,
+        fontname="Courier New",
+        fontsize=9,
         margin="0.12,0.08"
     ];
 
     edge [
-    color="#34495E",
-    fontname="Arial",
-    fontsize=9,
-    arrowsize=0.8,
-    dir=both,
-    arrowtail=tee,
-    arrowhead=odotcrow
-];
+        color="#34495E",
+        fontname="Arial",
+        fontsize=8,
+        penwidth=1.1,
+        dir=both,
+        arrowtail=tee,
+        arrowhead=odotcrow
+    ];
 
-    COUNTRY [label="{COUNTRY|PK country_code\\l|country_name\\lregion\\lincome_group\\llending_category\\lg8_g20_status\\l}"];
+    COUNTRY [label="COUNTRY\lPK country_code VARCHAR2(3) NN CK\lcountry_name VARCHAR2(30) NN\lregion VARCHAR2(60)\lincome_group VARCHAR2(30)\llending_category VARCHAR2(10)\lg8_g20_status VARCHAR2(10)\l"];
 
-    PERIOD [label="{PERIOD|PK period_id\\l|period_label (UQ)\\l}"];
+    PERIOD [label="PERIOD\lPK period_id NUMBER IDENTITY\lperiod_label VARCHAR2(7) NN UQ\l"];
 
-    PROVIDER_TYPE [label="{PROVIDER_TYPE|PK provider_type_id\\l|provider_type_name (UQ)\\l}"];
+    PROVIDER_TYPE [label="PROVIDER_TYPE\lPK provider_type_id NUMBER IDENTITY\lprovider_type_name VARCHAR2(50) NN UQ\l"];
 
-    PROVIDER [label="{PROVIDER|PK provider_id\\l|provider_name\\lFK provider_type_id\\l}"];
+    PAYMENT_INSTRUMENT [label="PAYMENT_INSTRUMENT\lPK payment_instrument_id NUMBER IDENTITY\linstrument_name VARCHAR2(60) NN UQ\l"];
 
-    CORRIDOR [label="{CORRIDOR|PK corridor_id\\l|source_corridor_code\\lFK sending_country_code\\lFK receiving_country_code\\l}"];
+    PRODUCT [label="PRODUCT\lPK product_id NUMBER IDENTITY\lproduct_name VARCHAR2(50) NN UQ\l"];
 
-    SERVICE_OBSERVATION [label="{SERVICE_OBSERVATION|PK observation_id\\l|source_record_id\\lFK period_id\\lFK provider_id\\lFK corridor_id\\laccess_point\\lspeed_actual\\lsending_network_coverage\\lreceiving_network_coverage\\lpickup_location\\lpickup_method\\lobservation_date\\linterbank_exchange_rate\\ltransparent\\l}"];
+    CORRIDOR [label="CORRIDOR\lPK corridor_id NUMBER IDENTITY\lsource_corridor_code VARCHAR2(6)\lsending_country_code VARCHAR2(3) NN FK\lreceiving_country_code VARCHAR2(3) NN FK\lUQ(sending_country_code, receiving_country_code)\lCK: sending_country_code <> receiving_country_code\l"];
 
-    PRICE_TIER [label="{PRICE_TIER|PK price_tier_id\\l|FK observation_id\\ltier_number\\ldenomination_amount\\llocal_currency_amount\\llocal_currency_code\\llocal_currency_fee\\lprovider_exchange_rate\\lexchange_rate_margin\\ltotal_cost_percentage\\l}"];
+    PROVIDER [label="PROVIDER\lPK provider_id NUMBER IDENTITY\lprovider_name VARCHAR2(60) NN\lprovider_type_id NUMBER NN FK\l"];
 
-    PAYMENT_INSTRUMENT [label="{PAYMENT_INSTRUMENT|PK payment_instrument_id\\l|instrument_name (UQ)\\l}"];
+    SERVICE_OBSERVATION [label="SERVICE_OBSERVATION\lPK observation_id NUMBER IDENTITY\lsource_record_id VARCHAR2(10) NN\lperiod_id NUMBER NN FK\lprovider_id NUMBER NN FK\lcorridor_id NUMBER NN FK\laccess_point VARCHAR2(40)\lspeed_actual VARCHAR2(30)\lreceiving_network_coverage VARCHAR2(20)\lpickup_location VARCHAR2(40)\lpickup_method VARCHAR2(50)\lobservation_date DATE NN\linterbank_exchange_rate NUMBER(28,18)\ltransparent VARCHAR2(3) CK\l"];
 
-    OBSERVATION_PAYMENT_INSTRUMENT [label="{OBSERVATION_PAYMENT_INSTRUMENT|PK, FK observation_id\\l|PK, FK payment_instrument_id\\l}"];
+    PRICE_TIER [label="PRICE_TIER\lPK price_tier_id NUMBER IDENTITY\lobservation_id NUMBER NN FK\ltier_number NUMBER(1) NN CK\ldenomination_amount NUMBER(8,2)\llocal_currency_amount NUMBER(18,2)\llocal_currency_code VARCHAR2(3)\llocal_currency_fee NUMBER(18,9)\lprovider_exchange_rate NUMBER(28,20)\lexchange_rate_margin NUMBER(22,17)\ltotal_cost_percentage NUMBER(22,17)\lUQ(observation_id, tier_number)\l"];
 
-    OBSERVATION_NOTE [label="{OBSERVATION_NOTE|PK note_id\\l|FK observation_id\\lnote_type\\lnote_text\\l}"];
+    OBSERVATION_NOTE [label="OBSERVATION_NOTE\lPK note_id NUMBER IDENTITY\lobservation_id NUMBER NN FK\lnote_type VARCHAR2(20) NN CK\lnote_text VARCHAR2(500)\l"];
 
-    PRODUCT [label="{PRODUCT|PK product_id\\l|product_name (UQ)\\l}"];
+    OBSERVATION_PAYMENT_INSTRUMENT [label="OBSERVATION_PAYMENT_INSTRUMENT\lPK, FK observation_id NUMBER NN\lPK, FK payment_instrument_id NUMBER NN\l"];
 
-    OBSERVATION_PRODUCT [label="{OBSERVATION_PRODUCT|PK, FK observation_id\\l|PK, FK product_id\\l}"];
+    OBSERVATION_PRODUCT [label="OBSERVATION_PRODUCT\lPK, FK observation_id NUMBER NN\lPK, FK product_id NUMBER NN\l"];
 
-    COUNTRY -> CORRIDOR [xlabel="sending country"];
-    COUNTRY -> CORRIDOR [xlabel="receiving country"];
+    COUNTRY -> CORRIDOR [
+        label="FK_CORRIDOR_SENDING_COUNTRY\nON DELETE NO ACTION"
+    ];
 
-    PERIOD -> SERVICE_OBSERVATION;
-    PROVIDER_TYPE -> PROVIDER;
-    PROVIDER -> SERVICE_OBSERVATION;
-    CORRIDOR -> SERVICE_OBSERVATION;
+    COUNTRY -> CORRIDOR [
+        label="FK_CORRIDOR_RECEIVING_COUNTRY\nON DELETE NO ACTION",
+        constraint=false
+    ];
 
-    SERVICE_OBSERVATION -> PRICE_TIER;
-    SERVICE_OBSERVATION -> OBSERVATION_PAYMENT_INSTRUMENT;
-    PAYMENT_INSTRUMENT -> OBSERVATION_PAYMENT_INSTRUMENT;
-    SERVICE_OBSERVATION -> OBSERVATION_NOTE;
-    SERVICE_OBSERVATION -> OBSERVATION_PRODUCT;
-    PRODUCT -> OBSERVATION_PRODUCT;
+    PROVIDER_TYPE -> PROVIDER [
+        label="FK_PROVIDER_PROVIDER_TYPE\nON DELETE NO ACTION"
+    ];
+
+    PERIOD -> SERVICE_OBSERVATION [
+        label="FK_SERVICE_OBS_PERIOD\nON DELETE NO ACTION"
+    ];
+
+    PROVIDER -> SERVICE_OBSERVATION [
+        label="FK_SERVICE_OBS_PROVIDER\nON DELETE NO ACTION"
+    ];
+
+    CORRIDOR -> SERVICE_OBSERVATION [
+        label="FK_SERVICE_OBS_CORRIDOR\nON DELETE NO ACTION"
+    ];
+
+    SERVICE_OBSERVATION -> PRICE_TIER [
+        label="FK_PRICE_TIER_OBSERVATION\nON DELETE CASCADE"
+    ];
+
+    SERVICE_OBSERVATION -> OBSERVATION_NOTE [
+        label="FK_OBSERVATION_NOTE_OBSERVATION\nON DELETE CASCADE"
+    ];
+
+    SERVICE_OBSERVATION -> OBSERVATION_PAYMENT_INSTRUMENT [
+        label="FK_OPI_OBSERVATION\nON DELETE CASCADE"
+    ];
+
+    PAYMENT_INSTRUMENT -> OBSERVATION_PAYMENT_INSTRUMENT [
+        label="FK_OPI_PAYMENT_INSTRUMENT\nON DELETE CASCADE"
+    ];
+
+    SERVICE_OBSERVATION -> OBSERVATION_PRODUCT [
+        label="FK_OP_PRODUCT_OBSERVATION\nON DELETE CASCADE"
+    ];
+
+    PRODUCT -> OBSERVATION_PRODUCT [
+        label="FK_OP_PRODUCT_PRODUCT\nON DELETE CASCADE"
+    ];
 }
