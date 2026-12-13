@@ -1,0 +1,42 @@
+digraph DigitalRemittancePipeline {
+    graph [
+        label="DIGITAL REMITTANCE SYSTEM - DATA PIPELINE",
+        labelloc="t",
+        fontsize=20,
+        fontname="Arial",
+        rankdir=TB,
+        bgcolor="white",
+        pad=0.3,
+        nodesep=0.35,
+        ranksep=0.45
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#E8F1FA",
+        color="#24527A",
+        fontname="Arial",
+        fontsize=11,
+        margin=0.18
+    ];
+
+    edge [
+        color="#24527A",
+        penwidth=1.5,
+        arrowsize=0.8
+    ];
+
+    A [label="WORLD BANK DATASET\nRemittance Prices Worldwide"];
+    B [label="DATA UNDERSTANDING\nQuality Assessment and Analysis"];
+    C [label="DATABASE DESIGN\nNormalization, ERD and Data Dictionary"];
+    D [label="ORACLE DATABASE SETUP\nPDB, Schema and Tablespaces"];
+    E [label="DATA PROCESSING\nStaging, Cleaning and Loading"];
+    F [label="PL/SQL IMPLEMENTATION\nProcedures, Functions and Packages"];
+    G [label="SECURITY AND AUDITING\nTriggers, Access Controls and Audit Logs"];
+    H [label="PERFORMANCE ANALYSIS\nSQL Trace and TKPROF"];
+    I [label="INNOVATION\nPython, Streamlit and Oracle Connection"];
+    J [label="FINAL OUTPUT\nInteractive Remittance Analytics Dashboard"];
+
+    A -> B -> C -> D -> E -> F -> G -> H -> I -> J;
+}
