@@ -1,14 +1,15 @@
 digraph DigitalRemittancePipeline {
     graph [
-        label="DIGITAL REMITTANCE SYSTEM - DATA PIPELINE",
+        label="DIGITAL REMITTANCE SYSTEM – DATA PIPELINE",
         labelloc="t",
-        fontsize=20,
+        fontsize=24,
         fontname="Arial",
-        rankdir=TB,
+        rankdir=LR,
         bgcolor="white",
-        pad=0.3,
+        pad=0.4,
         nodesep=0.35,
-        ranksep=0.4
+        ranksep=0.65,
+        dpi=220
     ];
 
     node [
@@ -16,25 +17,28 @@ digraph DigitalRemittancePipeline {
         style="rounded,filled",
         fillcolor="#E8F1FA",
         color="#24527A",
+        penwidth=1.8,
         fontname="Arial",
-        fontsize=11,
-        margin=0.18
+        fontsize=15,
+        margin="0.25,0.20",
+        width=2.2,
+        height=1.25
     ];
 
     edge [
         color="#24527A",
-        penwidth=1.5,
-        arrowsize=0.8
+        penwidth=2,
+        arrowsize=1
     ];
 
-    A [label="1. DATA SOURCE\nWorld Bank RPW Dataset\n2011–2025 Q3 | CC BY 4.0"];
-    B [label="2. DATA QUALITY AND DESIGN\nDataset Assessment | UNF to 3NF\nERD | Data Dictionary"];
-    C [label="3. ORACLE DATABASE SETUP\nPDB | PIERRINE_ADMIN\nUsers | Tablespaces"];
-    D [label="4. DATA CLEANING AND LOADING\nStaging | Transformation\n253,960 Observations | 507,920 Price Tiers"];
-    E [label="5. BUSINESS LOGIC AND PL/SQL\nProcedures | Functions | Package\nCursors | Analytical Queries"];
-    F [label="6. RULES, SECURITY AND AUDITING\nDML Guard Triggers | Audit Log\nRead-only Access | SQL Trace and TKPROF"];
-    G [label="7. INNOVATION\nPython | Streamlit | python-oracledb\nLive Oracle Analytics Connection"];
-    H [label="8. FINAL RESULTS\nValidated Database | PL/SQL Results\nSecurity Evidence | Analytics Dashboard"];
+    A [label="1. DATA SOURCE\nWorld Bank RPW Dataset\n2011–2025 Q3\nCC BY 4.0"];
+    B [label="2. DATA QUALITY\nDataset Assessment\nUNF to 3NF\nERD and Dictionary"];
+    C [label="3. ORACLE SETUP\nProject PDB\nAdmin Schema\nUsers and Tablespaces"];
+    D [label="4. DATA LOADING\nCleaning and Transformation\n253,960 Observations\n507,920 Price Tiers"];
+    E [label="5. PL/SQL LOGIC\nProcedures and Functions\nPackages and Cursors\nAnalytical Queries"];
+    F [label="6. SECURITY\nTriggers and Audit Log\nRead-only Access\nSQL Trace and TKPROF"];
+    G [label="7. INNOVATION\nPython and Streamlit\npython-oracledb\nLive Oracle Connection"];
+    H [label="8. FINAL RESULTS\nValidated Database\nSecurity Evidence\nAnalytics Dashboard"];
 
     A -> B -> C -> D -> E -> F -> G -> H;
 }
