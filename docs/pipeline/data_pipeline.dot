@@ -8,7 +8,7 @@ digraph DigitalRemittancePipeline {
         bgcolor="white",
         pad=0.3,
         nodesep=0.35,
-        ranksep=0.45
+        ranksep=0.4
     ];
 
     node [
@@ -27,16 +27,14 @@ digraph DigitalRemittancePipeline {
         arrowsize=0.8
     ];
 
-    A [label="WORLD BANK DATASET\nRemittance Prices Worldwide"];
-    B [label="DATA UNDERSTANDING\nQuality Assessment and Analysis"];
-    C [label="DATABASE DESIGN\nNormalization, ERD and Data Dictionary"];
-    D [label="ORACLE DATABASE SETUP\nPDB, Schema and Tablespaces"];
-    E [label="DATA PROCESSING\nStaging, Cleaning and Loading"];
-    F [label="PL/SQL IMPLEMENTATION\nProcedures, Functions and Packages"];
-    G [label="SECURITY AND AUDITING\nTriggers, Access Controls and Audit Logs"];
-    H [label="PERFORMANCE ANALYSIS\nSQL Trace and TKPROF"];
-    I [label="INNOVATION\nPython, Streamlit and Oracle Connection"];
-    J [label="FINAL OUTPUT\nInteractive Remittance Analytics Dashboard"];
+    A [label="1. DATA SOURCE\nWorld Bank RPW Dataset\n2011–2025 Q3 | CC BY 4.0"];
+    B [label="2. DATA QUALITY AND DESIGN\nDataset Assessment | UNF to 3NF\nERD | Data Dictionary"];
+    C [label="3. ORACLE DATABASE SETUP\nPDB | PIERRINE_ADMIN\nUsers | Tablespaces"];
+    D [label="4. DATA CLEANING AND LOADING\nStaging | Transformation\n253,960 Observations | 507,920 Price Tiers"];
+    E [label="5. BUSINESS LOGIC AND PL/SQL\nProcedures | Functions | Package\nCursors | Analytical Queries"];
+    F [label="6. RULES, SECURITY AND AUDITING\nDML Guard Triggers | Audit Log\nRead-only Access | SQL Trace and TKPROF"];
+    G [label="7. INNOVATION\nPython | Streamlit | python-oracledb\nLive Oracle Analytics Connection"];
+    H [label="8. FINAL RESULTS\nValidated Database | PL/SQL Results\nSecurity Evidence | Analytics Dashboard"];
 
-    A -> B -> C -> D -> E -> F -> G -> H -> I -> J;
+    A -> B -> C -> D -> E -> F -> G -> H;
 }
