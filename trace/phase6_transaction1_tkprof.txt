@@ -1,0 +1,231 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Sun Dec 13 03:30:24 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\NPIER\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_21980.trc
+Sort options: exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SELECT p.provider_name,
+       ROUND(AVG(pt.total_cost_percentage), 4) AS average_cost,
+       COUNT(*) AS tier_count
+FROM provider p
+JOIN service_observation so
+    ON so.provider_id = p.provider_id
+JOIN price_tier pt
+    ON pt.observation_id = so.observation_id
+GROUP BY p.provider_name
+ORDER BY average_cost DESC
+FETCH FIRST 20 ROWS ONLY
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.01       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.48       0.49          0       6288          0          20
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.49       0.50          0       6288          0          20
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        20         20         20  SORT ORDER BY (cr=6288 pr=0 pw=0 time=501406 us starts=1 cost=2557 size=3480 card=20)
+        20         20         20   VIEW  (cr=6288 pr=0 pw=0 time=501368 us starts=1 cost=2556 size=3480 card=20)
+        20         20         20    WINDOW SORT PUSHED RANK (cr=6288 pr=0 pw=0 time=501329 us starts=1 cost=2556 size=35217 card=903)
+       903        903        903     HASH GROUP BY (cr=6288 pr=0 pw=0 time=501110 us starts=1 cost=2556 size=35217 card=903)
+    507920     507920     507920      HASH JOIN  (cr=6288 pr=0 pw=0 time=405571 us starts=1 cost=2497 size=19570317 card=501803)
+       956        956        956       TABLE ACCESS FULL PROVIDER (cr=6 pr=0 pw=0 time=124 us starts=1 cost=3 size=20034 card=954)
+    507920     507920     507920       HASH JOIN  (cr=6282 pr=0 pw=0 time=334707 us starts=1 cost=2491 size=9032454 card=501803)
+    253960     253960     253960        TABLE ACCESS FULL SERVICE_OBSERVATION (cr=3147 pr=0 pw=0 time=88606 us starts=1 cost=858 size=2285640 card=253960)
+    507920     507920     507920        TABLE ACCESS FULL PRICE_TIER (cr=3135 pr=0 pw=0 time=132072 us starts=1 cost=866 size=4571280 card=507920)
+
+********************************************************************************
+
+SELECT p.provider_name, COUNT(*) AS observation_count
+FROM provider p
+JOIN service_observation so
+    ON so.provider_id = p.provider_id
+GROUP BY p.provider_name
+ORDER BY observation_count DESC
+FETCH FIRST 20 ROWS ONLY
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           0
+Fetch        2      0.18       0.19        808       1661          2          40
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.18       0.19        808       1661          2          40
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 2
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        20         20         20  SORT ORDER BY (cr=830 pr=404 pw=0 time=97240 us starts=1 cost=241 size=3220 card=20)
+        20         20         20   VIEW  (cr=830 pr=404 pw=0 time=97215 us starts=1 cost=240 size=3220 card=20)
+        20         20         20    WINDOW SORT PUSHED RANK (cr=830 pr=404 pw=0 time=97188 us starts=1 cost=240 size=22575 card=903)
+       903        903        903     HASH GROUP BY (cr=830 pr=404 pw=0 time=96988 us starts=1 cost=240 size=22575 card=903)
+    253960     253960     253960      HASH JOIN  (cr=830 pr=404 pw=0 time=126531 us starts=1 cost=211 size=6349000 card=253960)
+       956        956        956       TABLE ACCESS FULL PROVIDER (cr=6 pr=0 pw=0 time=180 us starts=1 cost=3 size=20034 card=954)
+    253960     253960     253960       INDEX FAST FULL SCAN IDX_SERVICE_PROVIDER (cr=824 pr=404 pw=0 time=61824 us starts=1 cost=206 size=1015840 card=253960)(object id 75760)
+
+********************************************************************************
+
+declare
+    l_line varchar2(32767);
+    l_done number;
+    l_buffer varchar2(32767) := '';
+    l_lengthbuffer number := 0;
+    l_lengthline number := 0;
+begin 
+  loop 
+    dbms_output.get_line( l_line, l_done ); 
+    if (l_buffer is null) then 
+      l_lengthbuffer := 0; 
+    else 
+      l_lengthbuffer := length(l_buffer); 
+    end if; 
+    if (l_line is null) then 
+      l_lengthline := 0; 
+    else 
+      l_lengthline := length(l_line); 
+    end if; 
+  exit when l_lengthbuffer + l_lengthline > :maxbytes OR l_lengthbuffer + l_lengthline > 32767 OR l_done = 1; 
+  l_buffer := l_buffer || l_line || chr(10); 
+    end loop; 
+    :done := l_done; 
+    :buffer := l_buffer; 
+    :line := l_line; 
+end;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        8      0.00       0.00          0          0          0           0
+Execute      8      0.00       0.00          0          0          0           8
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       16      0.00       0.00          0          0          0           8
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108  
+********************************************************************************
+
+SELECT value
+FROM v$diag_info
+WHERE name = 'Default Trace File'
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          0          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  FIXED TABLE FULL X$DIAG_INFO (cr=0 pr=0 pw=0 time=105 us starts=1 cost=0 size=57 card=1)
+
+********************************************************************************
+
+SQL ID: 14ys3d7nmvxbv Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = TRUE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       16      0.01       0.01          0          0          0           0
+Execute     16      0.00       0.00          0          0          0           8
+Fetch        4      0.66       0.69        808       7949          2          61
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       36      0.67       0.71        808       7949          2          69
+
+Misses in library cache during parse: 3
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        8      0.00       0.00          0          0          0           0
+Execute     17      0.00       0.00          0          0          0           0
+Fetch       32      0.00       0.00          0         54          0          17
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       57      0.00       0.01          0         54          0          17
+
+Misses in library cache during parse: 7
+Misses in library cache during execute: 7
+
+    8  user  SQL statements in session.
+    9  internal SQL statements in session.
+   17  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\NPIER\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_21980.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  fchela  
+       1  session in tracefile.
+       8  user  SQL statements in trace file.
+       9  internal SQL statements in trace file.
+      17  SQL statements in trace file.
+      14  unique SQL statements in trace file.
+     350  lines in trace file.
+     325  elapsed seconds in trace file.
+
+
